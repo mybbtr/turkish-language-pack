@@ -1,0 +1,26 @@
+name: Hatalı / kötü çeviri
+description: Yanlış, eksik veya kulağa tuhaf gelen bir çeviri bildirin
+labels: ["çeviri"]
+body:
+  - type: input
+    id: yer
+    attributes:
+      label: Nerede gördünüz?
+      description: Sayfa adresi veya ekran (ör. "Konu cevaplama sayfası", "Yönetici KP > Ayarlar")
+    validations:
+      required: true
+  - type: textarea
+    id: mevcut
+    attributes:
+      label: Mevcut metin
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Önerdiğiniz metin
+  - type: input
+    id: dosya
+    attributes:
+      label: Dosya / anahtar (biliyorsanız)
+      placeholder: "global.lang.php → welcome_back"

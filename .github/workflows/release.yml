@@ -1,0 +1,36 @@
+name: Yayınla
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    env:
+      KURULUM_TOKEN: ${{ secrets.KURULUM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketle
+        run: |
+          surum="${GITHUB_REF_NAME#v}"
+          ad="mybb-${surum}-turkish-language-pack"
+          mkdir -p "dist/$ad"
+          cp -r Upload "dist/$ad/Upload"
+          cp README.md README.tr.md LICENSE CHANGELOG.md "dist/$ad/"
+          (cd dist && zip -qr "$ad.zip" "$ad")
+          sha256sum "dist/$ad.zip" | tee "dist/$ad.zip.sha256"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 \
+            --title "Türkçe Dil Paketi $GITHUB_REF_NAME" \
+            --notes "MyBB $(echo "${GITHUB_REF_NAME#v}" | cut -d- -f1) ile uyumlu. Değişiklikler: CHANGELOG.md"
+      # Kurulum paketi reposunu haberdar et (KURULUM_TOKEN secret'ı tanımlıysa)
+      - name: Kurulum paketini tetikle
+        if: ${{ env.KURULUM_TOKEN != '' }}
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer $KURULUM_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY_OWNER}/turkish-installer/dispatches" \
+            -d "{\"event_type\":\"language-pack-released\",\"client_payload\":{\"tag\":\"$GITHUB_REF_NAME\"}}"

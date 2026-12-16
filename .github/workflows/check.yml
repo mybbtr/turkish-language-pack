@@ -1,0 +1,17 @@
+name: Kontrol
+on:
+  push:
+  pull_request:
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: PHP sözdizimi
+        run: |
+          hata=0
+          while IFS= read -r -d '' f; do php -l "$f" > /dev/null || hata=1; done < <(find Upload -name '*.php' -print0)
+          exit $hata
