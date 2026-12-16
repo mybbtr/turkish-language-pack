@@ -374,7 +374,7 @@ $l['banned_warning2'] = 'Yasaklama Nedeni';
 $l['banned_warning3'] = 'Yasak kaldırılacaktır';
 $l['banned_lifted_never'] = 'Hiçbir zaman';
 $l['banned_email_warning'] = 'Şu anda bu forumda kullanılmasına izin verilmeyen bir e-posta adresi kullanıyorsunuz. Devam etmeden önce lütfen bunu sıfırlayın.';
-$l['powered_by'] = 'Altyapı:';
+$l['powered_by'] = 'Türkçe çeviri: <a href="https://mybb.tr" target="_blank" rel="noopener">MyBB Türkiye</a> · Altyapı:';
 $l['copyright'] = 'Telif hakkı';
 $l['attach_quota'] = 'Size tahsis edilen ek kullanım kotanız {1}.';
 $l['attach_usage'] = 'Şu anda <strong>{1}</strong> kullanıyorsunuz.';
